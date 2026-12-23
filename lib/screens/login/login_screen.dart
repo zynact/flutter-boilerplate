@@ -1,6 +1,5 @@
 import 'package:flutter/material.dart';
 
-import '../../l10n/app_localizations.dart';
 import '../../widgets/widgets.dart';
 import 'widgets/login_content.dart';
 
@@ -9,7 +8,7 @@ class LoginScreen extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) => Scaffold(
-    appBar: PrimaryAppBar(titleText: AppLocalizations.of(context).signIn),
+    appBar: const PrimaryAppBar(titleText: 'Sign in'),
     body: const SafeArea(
       child: Center(
         child: SingleChildScrollView(

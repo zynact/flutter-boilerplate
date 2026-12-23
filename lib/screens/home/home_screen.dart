@@ -1,6 +1,5 @@
 import 'package:flutter/material.dart';
 
-import '../../l10n/app_localizations.dart';
 import '../../widgets/widgets.dart';
 import 'widgets/home_content.dart';
 
@@ -9,7 +8,7 @@ class HomeScreen extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) => Scaffold(
-    appBar: PrimaryAppBar(titleText: AppLocalizations.of(context).appTitle),
+    appBar: const PrimaryAppBar(titleText: 'Zynact Template'),
     body: const SafeArea(
       child: Center(
         child: SingleChildScrollView(

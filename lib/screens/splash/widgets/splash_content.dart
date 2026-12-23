@@ -1,7 +1,6 @@
 import 'package:flutter/material.dart';
 import 'package:provider/provider.dart';
 
-import '../../../l10n/app_localizations.dart';
 import '../../../widgets/widgets.dart';
 import '../splash_view_model.dart';
 
@@ -10,12 +9,11 @@ class SplashContent extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
-    final strings = AppLocalizations.of(context);
     final splashViewModel = context.watch<SplashViewModel>();
     if (splashViewModel.hasError) {
       return ErrorState(
-        title: strings.sessionLoadError,
-        retryLabel: strings.retry,
+        title: 'Unable to restore your session.',
+        retryLabel: 'Retry',
         onRetry: splashViewModel.initialize,
       );
     }
@@ -23,7 +21,7 @@ class SplashContent extends StatelessWidget {
       mainAxisSize: MainAxisSize.min,
       children: [
         Text(
-          strings.appTitle,
+          'Zynact Template',
           style: Theme.of(context).textTheme.headlineMedium,
         ),
         const SizedBox(height: 24),

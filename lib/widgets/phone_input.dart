@@ -2,8 +2,6 @@ import 'package:country_picker/country_picker.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter/services.dart';
 
-import '../l10n/app_localizations.dart';
-
 class PhoneInputField extends StatelessWidget {
   const PhoneInputField({
     super.key,
@@ -28,7 +26,7 @@ class PhoneInputField extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
-    final label = AppLocalizations.of(context).phoneNumber;
+    const label = 'Phone number';
     return TextField(
       controller: controller,
       enabled: !isDisabled,

@@ -2,7 +2,6 @@ import 'package:flutter/material.dart';
 import 'package:go_router/go_router.dart';
 
 import '../../../core/router/app_router.dart';
-import '../../../l10n/app_localizations.dart';
 import '../../../widgets/widgets.dart';
 
 class LoginContent extends StatelessWidget {
@@ -10,14 +9,13 @@ class LoginContent extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
-    final strings = AppLocalizations.of(context);
     return ConstrainedBox(
       constraints: const BoxConstraints(maxWidth: 420),
       child: EmptyState(
         icon: Icons.lock_outline,
-        title: strings.signInRequired,
-        message: strings.authenticationSetup,
-        actionLabel: strings.backToExample,
+        title: 'Sign-in required',
+        message: 'Connect your authentication API to enable sign-in.',
+        actionLabel: 'Back to example',
         onAction: () => context.go(AppRouter.example),
       ),
     );

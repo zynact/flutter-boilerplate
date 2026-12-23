@@ -22,8 +22,6 @@ dependencies:
   cached_network_image: ^4.0.3
   country_picker: ^2.0.28
   provider: ^6.1.5+1
-  flutter_localization: ^1.0.0
-
 dev_dependencies:
   flutter_test:
     sdk: flutter
@@ -33,6 +31,5 @@ dev_dependencies:
 flutter:
 
   uses-material-design: true
-  generate: true
 
 

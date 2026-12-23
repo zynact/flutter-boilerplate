@@ -1,8 +1,6 @@
 import 'package:flutter/material.dart';
 import 'package:flutter/services.dart';
 
-import '../../l10n/app_localizations.dart';
-
 class OtpInputField extends StatefulWidget {
   const OtpInputField({
     super.key,
@@ -110,9 +108,7 @@ class _OtpInputFieldState extends State<OtpInputField> {
                 decoration: InputDecoration(
                   counterText: '',
                   contentPadding: const EdgeInsets.symmetric(vertical: 12),
-                  semanticCounterText: AppLocalizations.of(
-                    context,
-                  ).digitLabel(index + 1, widget.length),
+                  semanticCounterText: 'Digit ${index + 1} of ${widget.length}',
                 ),
                 onChanged: (value) => _onDigitChanged(index, value),
                 onSubmitted: (_) => widget.onSubmitted?.call(_value),

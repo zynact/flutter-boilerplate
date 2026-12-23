@@ -5,7 +5,6 @@ import 'package:provider/provider.dart';
 import 'common/globals.dart';
 import 'core/router/app_router.dart';
 import 'core/theme/app_theme.dart';
-import 'l10n/app_localizations.dart';
 import 'providers/data_provider.dart';
 
 void main() {
@@ -37,12 +36,10 @@ class _ZynactTemplateAppState extends State<ZynactTemplateApp> {
     providers: [ChangeNotifierProvider.value(value: _dataProvider)],
     child: MaterialApp.router(
       debugShowCheckedModeBanner: false,
-      onGenerateTitle: (context) => AppLocalizations.of(context).appTitle,
+      title: 'Zynact Template',
       theme: AppTheme.light,
       darkTheme: AppTheme.dark,
       themeMode: ThemeMode.system,
-      localizationsDelegates: AppLocalizations.localizationsDelegates,
-      supportedLocales: AppLocalizations.supportedLocales,
       routerConfig: _router,
     ),
   );

@@ -1,6 +1,6 @@
 # Zynact Flutter Template
 
-A reusable Android and iOS Flutter starter with Material 3, Provider, GoRouter, Dio, secure session storage, and English/German localization. The default Dart package is `zynact_flutter_template` and the native application ID is `com.zynact.template`.
+A reusable Android and iOS Flutter starter with Material 3, Provider, GoRouter, Dio, and secure session storage. The default Dart package is `zynact_flutter_template` and the native application ID is `com.zynact.template`.
 
 ## Create an application
 
@@ -8,24 +8,17 @@ A reusable Android and iOS Flutter starter with Material 3, Provider, GoRouter, 
 2. Set `name` and `description` in `pubspec.yaml`. Update any `package:zynact_flutter_template/` imports to your new package name.
 3. Update the Android `namespace` and `applicationId` in `android/app/build.gradle.kts`. Move `MainActivity.kt` to the corresponding package directory and update its package declaration.
 4. Set your iOS Runner bundle identifier for Debug, Profile, and Release in Xcode or `ios/Runner.xcodeproj/project.pbxproj`. Update the RunnerTests identifier with the new ID plus `.RunnerTests`.
-5. Change the Android label in `android/app/src/main/AndroidManifest.xml`, iOS display and bundle names in `ios/Runner/Info.plist`, and the app title in every ARB file. Replace the default launcher icons when you have your own assets.
+5. Change the Android label in `android/app/src/main/AndroidManifest.xml`, iOS display and bundle names in `ios/Runner/Info.plist`, and the app title in `lib/main.dart`, `lib/screens/home/home_screen.dart`, and `lib/screens/splash/widgets/splash_content.dart`. Replace the default launcher icons when you have your own assets.
 6. Configure platform signing for your application before distributing a release.
 
 ## Setup
 
 Use a Flutter SDK with Dart 3.12.2 or later compatible with the dependencies in `pubspec.yaml`.
 
-The template uses Flutter's SDK localization package. If it is not already declared directly in `pubspec.yaml`, run:
-
-```sh
-flutter pub add flutter_localizations --sdk=flutter
-```
-
-Resolve the existing dependencies and generate localization code:
+Resolve the existing dependencies and run the app:
 
 ```sh
 flutter pub get
-flutter gen-l10n
 flutter run --dart-define-from-file=.environment/development.json
 ```
 
@@ -48,7 +41,6 @@ Set `API_URL` in `.environment/development.json` to the base URL of your backend
 | `lib/core/network/` | Dio client and interceptors |
 | `lib/core/router/` | GoRouter routes and authentication redirects |
 | `lib/core/theme/` | Light and dark Material 3 colors, typography and component styles |
-| `lib/l10n/` | ARB localization resources and generated localizations |
 | `lib/models/` | Data models |
 | `lib/providers/` | App-wide state and session management |
 | `lib/screens/` | Screens, page-scoped ViewModels and screen-specific widgets |
@@ -60,23 +52,18 @@ Register app-wide providers in the root `MultiProvider` in `main.dart`. Register
 
 - Create an `ApiManager(DioClient(dataProvider: dataProvider))` for authenticated API methods. The authorization interceptor attaches a bearer token only to the configured backend origin. Authenticated requests do not automatically follow redirects.
 - Create an `ApiManager(DioClient())` for public or refresh endpoints. Use `Options(extra: {AuthInterceptor.skipAuth: true})` for an unauthenticated request on an authenticated client.
-- Add your endpoint methods to `ApiManager` using its `client`. Parse responses with your backend's real contract and return typed models. Dio errors carry an `AppException` in `DioException.error`; check the exception type and code to decide how to present actionable, localized errors.
+- Add your endpoint methods to `ApiManager` using its `client`. Parse responses with your backend's real contract and return typed models. Dio errors carry an `AppException` in `DioException.error`; check the exception type and code to decide how to present actionable error messages.
 - After your real authentication method succeeds, call `dataProvider.startSession((accessToken: accessToken, refreshToken: refreshToken))`. Pass `null` for the refresh token where the backend does not issue one.
 - Configure the optional `refreshSession` callback on `DataProvider` in `main.dart`. It takes the stored refresh token, invokes your real refresh API using an unauthenticated Dio client, and returns `SessionTokens` with the new access and refresh tokens. Preserve the old refresh token in the returned record if your backend does not rotate it. Throw `AuthException` for an invalid or revoked refresh session; propagate transient failures so the session stays intact.
 - Concurrent 401 responses share a refresh operation, and eligible requests retry once. Stream and multipart requests require explicit resubmission by the caller. Session invalidation and sign-out use the existing secure storage. Android auto backup is disabled for storage compatibility, and the iOS Runner includes the secure storage Keychain entitlement.
 - The router restores session state before navigation. The public example and login routes are available without a session; `AppRouter.home` is guarded. Replace the login content with your real login UI and extend the redirect logic when adding protected routes.
 - Debug logs include HTTP method, status code and error category. Headers, tokens, URLs, query parameters, request bodies and response bodies are omitted.
 
-## Theme and localization
+## Theme and text
 
 `AppTheme.light` and `AppTheme.dark` are generated from the same seed color, with the system brightness selecting the active theme. Use `Theme.of(context).colorScheme` and `Theme.of(context).textTheme` in screen and widget code.
 
-English and German examples are under `lib/l10n/app_en.arb` and `lib/l10n/app_de.arb`. Add new message keys in the English template and translations in the other ARB files. Add another language with an `app_<locale>.arb` file, run `flutter gen-l10n`, and update iOS supported locales in `ios/Runner/Info.plist` and the Xcode project. English is the default fallback.
-
-```dart
-final strings = AppLocalizations.of(context);
-Text(strings.welcomeTitle);
-```
+English text is defined directly in screens and their widgets. Shared inputs keep their own default labels and accessibility text. Localization is not configured in the template; add it when your application needs multiple languages.
 
 ## Common widgets
 
@@ -96,7 +83,7 @@ import 'package:zynact_flutter_template/widgets/widgets.dart';
 - `EmptyState`, `ErrorState` and `AppSnackbar.show` display reusable status and feedback UI.
 
 ```dart
-PrimaryAppBar(titleText: strings.appTitle)
+PrimaryAppBar(titleText: 'Zynact Template')
 
 PrimaryShimmer(
   child: Column(
@@ -119,7 +106,7 @@ PrimaryCachedImage(
 )
 ```
 
-Pass user-facing labels and messages from your localization resources to shared widgets. The theme provides default component styling.
+Pass user-facing labels and messages directly to shared widgets. The theme provides default component styling.
 
 ## Checks
 
